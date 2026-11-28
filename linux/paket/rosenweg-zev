@@ -1,0 +1,4 @@
+#!/bin/sh
+# Startet Rosenweg ZEV aus /opt/rosenweg-zev (Flutter-Buendel sucht data/
+# und lib/ neben der echten Programmdatei; wie rosenweg-profil, rosenweg-vm).
+exec /opt/rosenweg-zev/rosenweg_zev "$@"
