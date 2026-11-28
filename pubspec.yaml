@@ -21,10 +21,7 @@ dependencies:
   rosenweg_basis:
     git:
       url: https://github.com/Rosenweg/rosenweg-basis.git
-      # bis der Tag steht: Commit von Rosenweg/rosenweg-basis#36 (Gruppenfarbe, auf
-      # v0.8.0 mit Benachrichtigung/HintergrundAbfrage). Danach auf den Tag
-      # umstellen, den der Integrator vergibt.
-      ref: 8331dc07c25a5daac4963c81f1608150865f25ea
+      ref: v0.8.8
 
 dev_dependencies:
   flutter_test:
