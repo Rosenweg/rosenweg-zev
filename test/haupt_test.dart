@@ -178,6 +178,11 @@ void main() {
     expect(Benachrichtigung.attrappe!.map((x) => x.titel), ['Neue ZEV-Rechnung']);
   });
 
+  test('App-Link auf die Rechnungen (aus Rosenweg Energie)', () {
+    expect(istRechnungsLink(Uri.parse('https://pwa.rosenweg4303.ch/zev-meine-rechnungen.html')), isTrue);
+    expect(istRechnungsLink(Uri.parse('https://pwa.rosenweg4303.ch/reparatur/')), isFalse);
+  });
+
   test('Daten: ISO-Felder, Betrag und Position', () {
     final r = Rechnung.aus({
       'id': 1, 'rechnungsdatum': '15.01.2026', 'rechnungsdatum_iso': '2026-01-15', 'zeitraum_von_iso': '2025-10-01',

@@ -25,6 +25,18 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Rechnungs-Link (z. B. aus Rosenweg Energie, "Rechnungen in Rosenweg ZEV"):
+                 https://pwa.rosenweg4303.ch/zev-meine-rechnungen.html oeffnet die App bei den
+                 Rechnungen (Android App Links; Beleg: pwa.rosenweg4303.ch/.well-known/assetlinks.json
+                 mit dem SHA-256 des Rosenweg-Schluessels). Ohne App: die Web-Seite wie bisher. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="pwa.rosenweg4303.ch" android:path="/zev-meine-rechnungen.html" />
+            </intent-filter>
+            <!-- Links nimmt app_links (AppVerweise der Basis), nicht der Flutter-Router -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
         </activity>
         <!-- rosenweg-gruppenfarbe: Startsymbol je Gruppenfarbe (rosenweg-basis docs/gruppenfarbe.md) -->
         <activity-alias

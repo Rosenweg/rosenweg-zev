@@ -25,6 +25,9 @@ import 'verbrauch.dart';
 /// Ohne Push: beim Oeffnen, bei der Rueckkehr und alle 15 Minuten laedt die
 /// App neu; Android/iOS fragen zusaetzlich im Hintergrund nach neuen
 /// Rechnungen (nie auf geteilten Telefonen).
+/// Link auf die eigenen Rechnungen (Web-Seite; mit der App: App-Link).
+bool istRechnungsLink(Uri uri) => uri.host == 'pwa.rosenweg4303.ch' && uri.path == '/zev-meine-rechnungen.html';
+
 class Haupt extends StatefulWidget {
   const Haupt({super.key, required this.sitzung, this.hintergrund, this.pdf});
   final RosenwegSitzung sitzung;
@@ -42,6 +45,7 @@ class Haupt extends StatefulWidget {
 class _HauptState extends State<Haupt> {
   late final daten = ZevDaten(widget.sitzung, pdf: widget.pdf);
   StreamSubscription<String>? _abo;
+  StreamSubscription<Uri>? _verweise;
 
   /// Bereich von aussen (Benachrichtigung): neuer Schluessel baut das Geruest
   /// mit diesem Anfangsziel neu auf.
@@ -52,6 +56,14 @@ class _HauptState extends State<Haupt> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _benachrichtigungen());
+    _verweise = AppVerweise.strom.listen(_verweis);
+  }
+
+  /// App-Link https://pwa.rosenweg4303.ch/zev-meine-rechnungen.html (z. B. aus
+  /// Rosenweg Energie): Bereich „Rechnungen“.
+  void _verweis(Uri uri) {
+    if (!mounted || !istRechnungsLink(uri)) return;
+    _zeigeBereich(0);
   }
 
   Future<void> _benachrichtigungen() async {
@@ -108,6 +120,7 @@ class _HauptState extends State<Haupt> {
   @override
   void dispose() {
     _abo?.cancel();
+    _verweise?.cancel();
     daten.dispose();
     super.dispose();
   }
