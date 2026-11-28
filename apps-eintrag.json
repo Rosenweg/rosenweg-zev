@@ -4,9 +4,9 @@
   "name": "Rosenweg ZEV",
   "repo": "Rosenweg/rosenweg-zev",
   "paket": "ch.rosenweg4303.zev",
-  "logo": "/img/apps/rosenweg-zev.png",
-  "reihenfolge": 100,
-  "text": "Stromrechnungen aus dem ZEV deines Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.",
-  "fuer": "",
+  "logo": "/img/apps/rosenweg-zev.png?v=20261128",
+  "reihenfolge": 90,
+  "text": "Stromrechnungen aus dem ZEV deines Hauses: ansehen, als bezahlt markieren, PDF teilen; Verbrauch und Solaranteil je Jahr, mit dem Netzstrompreis zum Vergleich.",
+  "fuer": "Für Bewohner und Eigentümer in Häusern mit ZEV (heute Haus 9). Zuordnen, Umhängen und Konfiguration: Ausschuss und Verwaltung ihrer STWEG, Technik und Präsident.",
   "technik": false
 }

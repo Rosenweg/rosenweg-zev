@@ -5,8 +5,22 @@
 
 Angelegt mit `werkzeug/neue-app.sh` aus der App-Vorlage von
 [rosenweg-basis](https://github.com/Rosenweg/rosenweg-basis). Anmeldung, API,
-Gerüst, Updater und Logo kommen aus der Basis; hier steht nur, was diese App
-eigen macht.
+Gerüst, Updater, PDF-Ansicht, Benachrichtigungen und Logo kommen aus der Basis;
+hier steht nur, was diese App eigen macht.
+
+Die Rechnungen stellt smart-me aus (Messdienst Axova). Das Portal legt sie aus
+dem Archiv-Postfach ab und ordnet sie über Mail-Aliase den Wohnungen zu; die App
+zeigt sie, lässt zuordnen und umhängen und meldet nichts selbst an smart-me.
+
+| Bereich | Wer | API |
+|---|---|---|
+| Rechnungen, PDF, „bezahlt“ | alle mit Wohnung in einer STWEG mit ZEV | `GET /api/zev/meine-rechnungen`, `/rechnung/:id/pdf`, `POST …/bezahlt` |
+| Verbrauch je Jahr | dito | `GET /api/zev/meine-statistik`, `GET /api/strompreis/elcom` (nur Vergleich) |
+| Abrechnen | Ausschuss/Verwaltung dieser STWEG (Recht `wohnungsverwaltung`), Technik, Präsident | `GET /api/zev/uebersicht`, `/unzugeordnet`, `/rechnungen/:stweg`, `/wohnungen/:stweg`, `/wechsel/:stweg`, `/config/:stweg`, `POST /sync/:stweg`, `POST /rechnung/:id/zuordnen` |
+| Benachrichtigungen | alle; „wartet auf Zuordnung“ nur Admins | `GET /api/zev/neuigkeiten` (HintergrundAbfrage der Basis) |
+
+Welche STWEGs einen ZEV haben, meldet der Server (`/api/zev/uebersicht`); die
+Auswahl erscheint erst ab zwei. Haus 9 steht nirgends fest.
 
 ## Läuft auf
 
@@ -41,8 +55,11 @@ Vor dem Commit `pubspec_overrides.yaml` entfernen und `flutter pub get` laufen l
 
 | Ordner | Inhalt |
 |---|---|
-| `lib/app.dart` | `RosenwegApp`: Kennung `ch.rosenweg4303.zev`, Name, Logo |
-| `lib/seiten/` | die Seiten der App (`RosenwegGeruest`: Handy unten, Desktop links) |
+| `lib/app.dart` | `RosenwegApp`: Kennung `ch.rosenweg4303.zev`, Name, Logo, Gruppenfarben |
+| `lib/zev.dart` | Daten und API-Aufrufe |
+| `lib/daten.dart` | gemeinsamer Stand (Übersicht, Rechnungen, Verbrauch, Netzpreis) |
+| `lib/abfrage.dart` | Abfrage im Hintergrund, Benachrichtigungen |
+| `lib/seiten/` | Rechnungen, Rechnung, Verbrauch, Abrechnen, Konfiguration |
 | `lib/attrappe.dart` | Vorführdaten statt der API (Tests, Bildschirmfotos) |
 | `assets/logo/` | Logo aus dem Baukasten der Basis: `sh assets/logo/erzeugen.sh ../rosenweg-basis` |
 | `linux/paket/` | Debian-Paket (`bauen.sh`, im Bau-Container `im-container.sh`), `paket.conf` = Vorlage für os-stationen |
