@@ -48,25 +48,49 @@ void main() {
     if (ziel != null) await schriften();
   });
 
-  Future<void> zeigen(WidgetTester t, Size groesse, {Phase? phase}) async {
+  Future<void> zeigen(WidgetTester t, Size groesse, {Phase? phase, Attrappe? attrappe}) async {
     t.view.physicalSize = groesse * 2;
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
-    final s = RosenwegSitzung(appAngaben, transport: Attrappe());
+    await t.pumpWidget(const SizedBox()); // frischer Baum (keine offene Seite vom letzten Foto)
+    final a = attrappe ?? Attrappe();
+    final s = RosenwegSitzung(appAngaben, transport: a);
+    s.farbe; // Gruppenfarbe vor der Anmeldung anlegen (wie rosenwegStarten), dann folgt sie der Person
     await s.starten();
     if (phase != null) s.phase = phase;
-    await t.pumpWidget(RepaintBoundary(child: RosenwegRahmen(sitzung: s, inhalt: (_) => Haupt(sitzung: s))));
+    await t.pumpWidget(RepaintBoundary(child: RosenwegRahmen(sitzung: s, inhalt: (_) => Haupt(sitzung: s, pdf: a.pdf))));
     await t.runAsync(() => precacheImage(appAngaben.logo!, t.element(find.byType(MaterialApp))));
-    await t.runAsync(() => precacheImage(const AssetImage('assets/logo/rosenweg-zev-klein.png'), t.element(find.byType(MaterialApp))));
+    for (final l in ['rosenweg-zev-klein', 'rosenweg-zev-verwaltung-klein', 'rosenweg-zev-technik-klein', 'rosenweg-zev-verwaltung-512']) {
+      await t.runAsync(() => precacheImage(AssetImage('assets/logo/$l.png'), t.element(find.byType(MaterialApp))));
+    }
+    await t.pumpAndSettle();
+  }
+
+  Future<void> bereich(WidgetTester t, String titel) async {
+    await t.tap(find.textContaining(titel).last);
     await t.pumpAndSettle();
   }
 
   testWidgets('Fotos', (t) async {
-    await zeigen(t, const Size(412, 860));
+    // Bewohnerin (rot): Rechnungen, eine Rechnung, Verbrauch
+    final bewohnerin = Attrappe(gruppen: const ['r9-bewohner'], zugriff: 'none');
+    await zeigen(t, const Size(412, 860), attrappe: bewohnerin);
     await foto(t, 'rosenweg-zev-handy.png');
-    await zeigen(t, const Size(1200, 800));
+    await t.tap(find.textContaining('01.10.2025 – 31.12.2025'));
+    await t.pumpAndSettle();
+    await foto(t, 'rosenweg-zev-rechnung.png');
+    await zeigen(t, const Size(412, 860), attrappe: Attrappe(gruppen: const ['r9-bewohner'], zugriff: 'none'));
+    await bereich(t, 'Verbrauch');
+    await foto(t, 'rosenweg-zev-verbrauch.png');
+    // Ausschuss (blau): Abrechnen
+    await zeigen(t, const Size(412, 860));
+    await bereich(t, 'Abrechnen');
+    await foto(t, 'rosenweg-zev-abrechnen.png');
+    // Station, Technik (gruen), zwei ZEVs
+    await zeigen(t, const Size(1200, 800), attrappe: Attrappe(gruppen: const ['technik'], zevs: const [3, 5]));
+    await bereich(t, 'Abrechnen');
     await foto(t, 'rosenweg-zev-station.png');
-    await zeigen(t, const Size(412, 860), phase: Phase.abgemeldet);
+    await zeigen(t, const Size(412, 860), phase: Phase.abgemeldet, attrappe: Attrappe(gruppen: const ['r9-bewohner'], zugriff: 'none'));
     await foto(t, 'rosenweg-zev-anmelden.png');
   }, skip: ziel == null);
 }
