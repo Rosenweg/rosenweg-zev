@@ -19,8 +19,8 @@ const appAngaben = RosenwegApp(
   gruppe: RosenwegGruppe.bewohner,
   // Farbe nach der freigeschalteten Funktion (rosenweg_basis docs/gruppenfarbe.md):
   // rot Bewohner (eigene Rechnungen), blau Ausschuss/Verwaltung (Abrechnen),
-  // gruen Technik/Praesident (dazu Alias-Einstellungen, alle STWEGs)
-  farbGruppen: {RosenwegGruppe.verwaltung, RosenwegGruppe.technik},
+  // blau auch Technik/Praesident (dazu Alias-Einstellungen, alle STWEGs)
+  farbGruppen: {RosenwegGruppe.verwaltung},
 );
 
 /// --dart-define=RW_ATTRAPPE=1: ohne Anmeldung und ohne Server, mit
