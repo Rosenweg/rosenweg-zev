@@ -52,9 +52,13 @@ class _HauptState extends State<Haupt> {
   int _bereich = 0;
   int _sprung = 0;
 
+  void Function()? _abmeldenAbmelden;
+
   @override
   void initState() {
     super.initState();
+    // Abmelden (Konto-Menue oder Einstellungen): aufraeumen wie bisher im eigenen Menue
+    _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
     WidgetsBinding.instance.addPostFrameCallback((_) => _benachrichtigungen());
     _verweise = AppVerweise.strom.listen(_verweis);
   }
@@ -119,6 +123,7 @@ class _HauptState extends State<Haupt> {
 
   @override
   void dispose() {
+    _abmeldenAbmelden?.call();
     _abo?.cancel();
     _verweise?.cancel();
     daten.dispose();
@@ -148,8 +153,9 @@ class _HauptState extends State<Haupt> {
             ),
             aktionen: [
               IconButton(tooltip: 'Neu laden', icon: const Icon(Icons.refresh), onPressed: daten.laden),
-              _Menue(sitzung: s),
             ],
+            // Konto-Menue der Basis: Einstellungen, Über, Abmelden
+            sitzung: s,
             ziele: [
               GeruestZiel(
                 titel: offen > 0 ? 'Rechnungen ($offen)' : 'Rechnungen',
@@ -176,36 +182,4 @@ class _HauptState extends State<Haupt> {
       ),
     );
   }
-}
-
-/// Menue oben rechts: Anmeldung, Ueber, Abmelden (nicht auf geteilten
-/// Telefonen – dort meldet Rosenweg Geraet ab). Abmelden meldet auch die
-/// Abfrage im Hintergrund ab.
-class _Menue extends StatelessWidget {
-  const _Menue({required this.sitzung});
-  final RosenwegSitzung sitzung;
-
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
-        tooltip: 'Mehr',
-        onSelected: (w) async {
-          switch (w) {
-            case 'anmeldung':
-              await zeigeAnmeldung(context, sitzung);
-            case 'ueber':
-              await zeigeUeber(context, sitzung.app);
-            case 'abmelden':
-              if (await frage(context, 'Abmelden?', 'Danach musst du dich neu anmelden. Benachrichtigungen kommen erst wieder nach der Anmeldung.',
-                  ja: 'Abmelden')) {
-                await HintergrundAbfrage.abmelden(sitzung.app);
-                await sitzung.abmelden();
-              }
-          }
-        },
-        itemBuilder: (_) => [
-          PopupMenuItem(value: 'anmeldung', child: Text('Anmeldung: ${sitzung.name ?? 'angemeldet'}')),
-          PopupMenuItem(value: 'ueber', child: Text('Über ${sitzung.app.name}')),
-          if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'abmelden', child: Text('Abmelden')),
-        ],
-      );
 }
