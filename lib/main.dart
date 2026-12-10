@@ -17,15 +17,28 @@ void hintergrund() => HintergrundAbfrage.ausfuehren(appAngaben, zevAbfrage);
 /// auf geteilten Telefonen ueber Rosenweg Geraet) und der Updater
 /// (aus auf Rosenweg-Stationen und mit Rosenweg Geraet). Erst danach kommt
 /// [Haupt]; sie meldet die Abfrage im Hintergrund beim System an.
+///
+/// push: Meldungen ueber FCM, sonst eigene Verbindung (rosenweg_basis
+/// docs/push.md). Jede Meldung stoesst die Abfrage sofort an; bei offener App
+/// laedt die Ansicht neu ([neueDaten]).
+///
+/// vorfuehrung: im Play-Build „Vorführung ansehen“ mit der Attrappe (erfundene
+/// Rechnungen und Verbraeuche, kein Server; PDF ebenfalls aus der Attrappe).
+/// RW_ATTRAPPE=1 startet gleich die Vorfuehrung.
 void main() {
-  final vorfuehrung = attrappe ? Attrappe() : null;
+  Attrappe? attrappe; // die der laufenden Vorfuehrung (PDF)
   rosenwegStarten(
     appAngaben,
     (sitzung) => Haupt(
       sitzung: sitzung,
-      hintergrund: attrappe ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
-      pdf: vorfuehrung?.pdf,
+      // Vorfuehrung: nichts beim System anmelden
+      hintergrund: vorfuehrungLaeuft ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
+      pdf: vorfuehrungLaeuft ? attrappe?.pdf : null,
     ),
-    sitzung: vorfuehrung != null ? RosenwegSitzung(appAngaben, transport: vorfuehrung) : null,
+    push: RosenwegPush(beiNachricht: (_) => neueDaten.value++),
+    vorfuehrung: RosenwegVorfuehrung(
+      transport: () => attrappe = Attrappe(),
+      text: 'Beispiel-Rechnungen und Verbräuche erfundener Wohnungen',
+    ),
   );
 }

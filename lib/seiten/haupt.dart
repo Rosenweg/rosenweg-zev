@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../abfrage.dart';
+import '../app.dart';
 import '../daten.dart';
 import 'abrechnen.dart';
 import 'rechnung.dart';
@@ -22,7 +23,8 @@ import 'verbrauch.dart';
 ///    Praesident): unzugeordnete Rechnungen zuordnen, zugeordnete umhaengen,
 ///    Wohnungen und Aliase, Wechselmeldungen, Konfiguration
 ///
-/// Ohne Push: beim Oeffnen, bei der Rueckkehr und alle 15 Minuten laedt die
+/// Push (FCM, sonst eigene Verbindung): jede Meldung stoesst die Abfrage an,
+/// bei offener App laedt sie neu ([neueDaten]). Sonst: beim Oeffnen, bei der Rueckkehr und alle 15 Minuten laedt die
 /// App neu; Android/iOS fragen zusaetzlich im Hintergrund nach neuen
 /// Rechnungen (nie auf geteilten Telefonen).
 /// Link auf die eigenen Rechnungen (Web-Seite; mit der App: App-Link).
@@ -58,7 +60,12 @@ class _HauptState extends State<Haupt> {
   void initState() {
     super.initState();
     // Abmelden (Konto-Menue oder Einstellungen): aufraeumen wie bisher im eigenen Menue
-    _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    // (nicht in der Vorfuehrung: die echte Anmeldung beim System bleibt)
+    if (!vorfuehrungLaeuft) {
+      _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    }
+    // Meldung (Push) bei offener App: neu laden
+    neueDaten.addListener(_neueDaten);
     WidgetsBinding.instance.addPostFrameCallback((_) => _benachrichtigungen());
     _verweise = AppVerweise.strom.listen(_verweis);
   }
@@ -76,7 +83,7 @@ class _HauptState extends State<Haupt> {
       _abo = Benachrichtigung.angetippt.listen(_ziel);
       final z = await Benachrichtigung.startZiel();
       if (z != null) await _ziel(z);
-      if (widget.sitzung.geteiltesTelefon) return;
+      if (widget.sitzung.geteiltesTelefon || vorfuehrungLaeuft) return;
       await widget.hintergrund?.call();
       await Benachrichtigung.erlaubnisFragen();
     } catch (e) {
@@ -108,6 +115,10 @@ class _HauptState extends State<Haupt> {
 
   bool _ersteMal = true;
 
+  void _neueDaten() {
+    if (mounted && !vorfuehrungLaeuft) daten.laden();
+  }
+
   Future<void> _nachfragen() async {
     await daten.laden();
     // Verwaltung ohne eigene Wohnung: gleich im Bereich „Abrechnen“ beginnen
@@ -116,13 +127,14 @@ class _HauptState extends State<Haupt> {
       if (mounted && daten.admin && daten.uebersicht!.bewohner == false && (daten.rechnungen?.isEmpty ?? true)) _zeigeBereich(2);
     }
     // Am Computer fragt kein System im Hintergrund: solange die App laeuft
-    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon) {
+    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon && !vorfuehrungLaeuft) {
       await HintergrundAbfrage.einmal(widget.sitzung.app, zevAbfrage, sitzung: widget.sitzung);
     }
   }
 
   @override
   void dispose() {
+    neueDaten.removeListener(_neueDaten);
     _abmeldenAbmelden?.call();
     _abo?.cancel();
     _verweise?.cancel();
