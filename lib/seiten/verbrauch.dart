@@ -26,11 +26,11 @@ class VerbrauchSeite extends StatelessWidget {
             onRefresh: daten.laden,
             child: ListView(padding: const EdgeInsets.all(16), children: [
               if (jahre.isEmpty)
-                const Hinweis('Noch keine Rechnung mit Verbrauch. Der Verbrauch kommt aus den Tarifpositionen deiner ZEV-Rechnungen.')
+                const Hinweis('Noch keine Rechnung mit Verbrauch. Der Verbrauch kommt aus den Tarifpositionen Ihrer ZEV-Rechnungen.')
               else
                 for (final j in jahre) ...[_JahrKarte(jahr: j, netz: daten.netzpreis(j.jahr)), const SizedBox(height: 12)],
               Text(
-                'Aus deinen Abrechnungen, auch bereits bezahlten. Live-Werte und den Verlauf deiner Zähler zeigt Rosenweg Energie.',
+                'Aus Ihren Abrechnungen, auch bereits bezahlten. Live-Werte und den Verlauf Ihrer Zähler zeigt Rosenweg Energie.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ]),
@@ -111,7 +111,7 @@ class _Vergleich extends StatelessWidget {
             Text(
               [
                 '${netz.netzbetreiber ?? 'Netzbetreiber'}, ${netz.gemeinde ?? 'Kaiseraugst'}, Standardtarif ${netz.jahr} (ElCom, Haushalt ${netz.kategorie ?? 'H4'})',
-                if (jahr.rpSolar != null) 'Dein Solarstrom im ZEV: ${rpText(jahr.rpSolar)}',
+                if (jahr.rpSolar != null) 'Ihr Solarstrom im ZEV: ${rpText(jahr.rpSolar)}',
                 if (netz.veraltet) 'ElCom gerade nicht erreichbar, letzter bekannter Stand',
               ].join('. '),
               style: t.bodySmall?.copyWith(color: f.onSurfaceVariant),

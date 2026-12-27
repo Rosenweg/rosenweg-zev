@@ -12,7 +12,7 @@ const appAngaben = RosenwegApp(
   kennung: 'ch.rosenweg4303.zev',
   name: 'Rosenweg ZEV',
   ordner: 'rosenweg-zev',
-  beschreibung: 'Stromrechnungen aus dem ZEV deines Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.',
+  beschreibung: 'Stromrechnungen aus dem ZEV Ihres Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.',
   quelle: 'https://github.com/Rosenweg/rosenweg-zev',
   logo: AssetImage('assets/logo/rosenweg-zev-512.png'),
   // Farbe des Anmeldeschirms wie der Logo-Grund (assets/logo/erzeugen.sh GRUPPE);

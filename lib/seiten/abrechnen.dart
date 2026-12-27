@@ -170,7 +170,7 @@ class _AbrechnenSeiteState extends State<AbrechnenSeite> {
           if (u == null) return const LadeAnzeige();
           if (z == null) {
             return ListView(padding: const EdgeInsets.all(16), children: [
-              const Hinweis('Für dich gibt es keine STWEG mit ZEV zum Abrechnen.'),
+              const Hinweis('Für Sie gibt es keine STWEG mit ZEV zum Abrechnen.'),
               if (u.einrichtbar.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 OutlinedButton.icon(onPressed: _einrichten, icon: const Icon(Icons.add), label: const Text('ZEV für eine STWEG einrichten')),

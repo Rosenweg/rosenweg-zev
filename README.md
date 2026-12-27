@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo/rosenweg-zev-512.png" width="96" alt="Logo"></p>
 <h1 align="center">Rosenweg ZEV</h1>
-<p align="center">Stromrechnungen aus dem ZEV deines Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.</p>
+<p align="center">Stromrechnungen aus dem ZEV Ihres Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.</p>
 <p align="center"><a href="docs/anleitung.md">Anleitung</a> · <a href="https://www.rosenweg4303.ch/apps">Herunterladen</a></p>
 
 Angelegt mit `werkzeug/neue-app.sh` aus der App-Vorlage von
