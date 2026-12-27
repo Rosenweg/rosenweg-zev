@@ -196,7 +196,7 @@ Section: utils
 Priority: optional
 Homepage: https://github.com/Rosenweg/rosenweg-zev
 Description: Rosenweg ZEV
- Stromrechnungen aus dem ZEV deines Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.
+ Stromrechnungen aus dem ZEV Ihres Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.
  Mit dem Rosenweg-Konto anmelden (an den Stationen still mit der
  Domänenanmeldung). Auf den Stationen aktualisiert os-stationen das Paket,
  auf anderen Debian-Rechnern die App selbst (Quelle: /apps).

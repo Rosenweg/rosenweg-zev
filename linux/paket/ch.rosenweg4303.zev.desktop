@@ -2,7 +2,7 @@
 Type=Application
 Version=1.0
 Name=Rosenweg ZEV
-Comment=Stromrechnungen aus dem ZEV deines Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.
+Comment=Stromrechnungen aus dem ZEV Ihres Hauses: ansehen, als bezahlt markieren, Verbrauch und Solaranteil; für Ausschuss und Verwaltung das Zuordnen.
 Exec=rosenweg-zev
 # Name im Symbol-Thema (hicolor), kein Pfad.
 Icon=rosenweg-zev

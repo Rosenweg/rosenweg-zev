@@ -288,7 +288,7 @@ class Attrappe implements Transport {
     if (methode == 'POST' && m != null) {
       final r = _rechnungen.where((r) => r['id'] == int.parse(m![1]!)).firstOrNull;
       if (r == null) return _fehler(404, 'Rechnung nicht gefunden');
-      if (!_schreiben(r['stweg'] as int)) return _fehler(403, 'Diese Rechnung gehört zu keiner deiner STWEGs. Bitte Technik fragen.');
+      if (!_schreiben(r['stweg'] as int)) return _fehler(403, 'Diese Rechnung gehört zu keiner Ihrer STWEGs. Bitte Technik fragen.');
       final allg = b['wohnung_id'] == 'allgemein';
       final w = allg ? null : (_wohnungen[r['stweg']] ?? []).where((x) => x['wohnung_id'] == b['wohnung_id']).firstOrNull;
       r

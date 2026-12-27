@@ -41,7 +41,7 @@ class _RechnungenSeiteState extends State<RechnungenSeite> {
                   Hinweis(
                     d.uebersicht?.bewohner == true
                         ? 'Noch keine ZEV-Rechnung. Neue Rechnungen kommen per Mail von smart-me und erscheinen hier, sobald das Portal sie abgelegt hat.'
-                        : 'Hier stehen die Stromrechnungen aus dem ZEV deiner Wohnung. Zu deinem Konto gehört keine Wohnung in einem Haus mit ZEV.',
+                        : 'Hier stehen die Stromrechnungen aus dem ZEV Ihrer Wohnung. Zu Ihrem Konto gehört keine Wohnung in einem Haus mit ZEV.',
                   )
                 else ...[
                   Abschnitt(
@@ -49,7 +49,7 @@ class _RechnungenSeiteState extends State<RechnungenSeite> {
                     symbol: offen.isEmpty ? Icons.check_circle_outline : Icons.pending_actions,
                     erklaerung: offen.isEmpty
                         ? 'Keine offene Rechnung.'
-                        : '„Bezahlt“ ist nur deine Markierung hier; bezahlen tust du wie bisher mit dem Einzahlungsschein im PDF.',
+                        : '„Bezahlt“ ist nur Ihre Markierung hier; bezahlen müssen Sie wie bisher mit dem Einzahlungsschein im PDF.',
                     kind: Column(children: [for (final r in offen) RechnungKarte(daten: d, rechnung: r)]),
                   ),
                   if (bezahlt.isNotEmpty) ...[

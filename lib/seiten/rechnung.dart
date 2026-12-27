@@ -19,7 +19,7 @@ class RechnungSeite extends StatelessWidget {
         builder: (context, _) {
           final r = daten.rechnung(id);
           if (r == null) {
-            return Scaffold(appBar: AppBar(), body: const FehlerAnzeige(text: 'Diese Rechnung gibt es nicht mehr oder sie gehört nicht mehr zu dir.'));
+            return Scaffold(appBar: AppBar(), body: const FehlerAnzeige(text: 'Diese Rechnung gibt es nicht mehr oder sie gehört nicht mehr zu Ihnen.'));
           }
           return Scaffold(
             appBar: AppBar(title: Text(r.titel)),

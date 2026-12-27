@@ -1,6 +1,6 @@
 # Rosenweg ZEV – Anleitung
 
-Die Stromrechnungen aus dem ZEV (Zusammenschluss zum Eigenverbrauch) deines
+Die Stromrechnungen aus dem ZEV (Zusammenschluss zum Eigenverbrauch) Ihres
 Hauses an einem Ort. Die Rechnungen stellt wie bisher **smart-me** aus, betreut
 vom Messdienst **Axova**; sie kommen weiter per Mail. Die App zeigt sie, ordnet
 sie zu und meldet Bewohnerwechsel – sie rechnet nicht selbst ab.
@@ -31,22 +31,22 @@ Alias-Einstellungen und alle STWEGs).
   (Solarstrom, Netzstrom, Messung), so wie sie auf der Rechnung stehen.
 - **PDF ansehen**, **PDF teilen** (z. B. an die Banking-App, die den QR-Einzahlungsschein
   liest). Ein eigener „Bezahlen“-Knopf kommt später.
-- **Als bezahlt markieren** / **Wieder als offen markieren**: nur deine Markierung in
+- **Als bezahlt markieren** / **Wieder als offen markieren**: nur Ihre Markierung in
   der App, ohne Verbindung zur echten Zahlung.
-- Wer was sieht: deine eigenen Rechnungen (auch nach dem Auszug), nie die des
+- Wer was sieht: Ihre eigenen Rechnungen (auch nach dem Auszug), nie die des
   Vormieters. Eigentümer sehen die Rechnungen vermieteter Wohnungen nur, wenn die
   STWEG das eingeschaltet hat.
 
 ## Verbrauch
 
 Je Jahr: Verbrauch in kWh, **Solaranteil**, Kosten und die Preise je kWh, alles aus
-deinen Rechnungen (auch den bezahlten). Darunter **„Netzstrom wäre …“**: der
+Ihren Rechnungen (auch den bezahlten). Darunter **„Netzstrom wäre …“**: der
 Standardtarif des Netzbetreibers (AEW, Kaiseraugst, Haushalt H4) laut ElCom – nur
-zum Vergleich. Live-Werte und den Verlauf deiner Zähler zeigt Rosenweg Energie.
+zum Vergleich. Live-Werte und den Verlauf Ihrer Zähler zeigt Rosenweg Energie.
 
 ## Benachrichtigungen
 
-- **„Neue ZEV-Rechnung“**, sobald eine neue Rechnung für dich da ist.
+- **„Neue ZEV-Rechnung“**, sobald eine neue Rechnung für Sie da ist.
 - Ausschuss, Verwaltung und Technik zusätzlich **„Rechnung wartet auf Zuordnung“**.
 - Android fragt etwa alle 15 Minuten nach, iOS wann das System will, am Computer
   alle 15 Minuten, solange die App läuft. Auf geteilten Telefonen nie.
