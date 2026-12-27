@@ -162,6 +162,10 @@ void main() {
     expect(b.map((x) => x.titel), containsAll(['Neue ZEV-Rechnung', 'Rechnung wartet auf Zuordnung']));
     expect(b.firstWhere((x) => x.titel == 'Neue ZEV-Rechnung').ziel, '${zielRechnung}8');
     expect(b.firstWhere((x) => x.titel == 'Rechnung wartet auf Zuordnung').ziel, zielAbrechnen);
+    // bezahlt: verschwindet; die wartende Zuordnung bleibt, bis nichts mehr wartet
+    await a.senden('POST', '/api/zev/rechnung/8/bezahlt', koerper: {'bezahlt': true});
+    await zevAbfrage(k);
+    expect(Benachrichtigung.attrappe!.map((x) => x.titel), ['Rechnung wartet auf Zuordnung']);
     Benachrichtigung.attrappe = [];
     await zevAbfrage(k);
     expect(Benachrichtigung.attrappe, isEmpty, reason: 'nichts doppelt');
